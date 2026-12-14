@@ -74,6 +74,14 @@ This repository contains only our own summaries, measurements, and verdicts. No 
 查证层: Parallel MCP + Scrapling | 记忆层: Daming-OS | 造技能: dao-skill
 ```
 
+## Maintenance, security review, and automation
+
+I am the creator and sole maintainer. The testing work predates this repository and runs in a daily production workflow; this repo is where the verdicts get published so other creators can decide what to install without running untrusted code blindly.
+
+Agent skills are a real attack surface, and that is the core of the review work documented here. A third-party `SKILL.md` can direct an agent's shell, file, network, and credential access: a malicious or careless skill can embed prompt injection, credential exfiltration, destructive commands, or supply-chain risk through its scripts and dependencies, all executed with the user's permissions. Before any tool is recommended above, its license, install path, network calls, and credential requests are checked, and it must pass a minimal real-task test. Verdicts separate four states — installed, read, executed, verified — and rejected tools are documented with reasons, not silently dropped.
+
+Planned automation for this maintenance: scanning newly published skill repositories for prompt-injection patterns and unsafe commands, summarizing license terms, generating per-skill test checklists, and drafting field-note updates for human review before publication. New skills appear weekly, so this is recurring work, not a one-off write-up.
+
 ## License
 
 The summaries in this repository are MIT-licensed. All referenced projects remain under their own licenses — see each upstream repository.
